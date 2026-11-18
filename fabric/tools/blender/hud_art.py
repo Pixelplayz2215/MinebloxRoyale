@@ -7,8 +7,7 @@ Blender ships, OFL) rendered into glyph atlases. client/Smooth.java draws both w
 
 blender --background --factory-startup --python hud_art.py -- <scratch dir>
     -> fabric/src/client/resources/assets/minebloxroyale/textures/gui/hud/<icon>.png, hud_font_<em>.png and
-       hud_font.json (each texture with a .mcmeta: smooth filtering), and the icons, named, into Model Renders
-       (Locker Items v2.0.0/HUD Icons)
+       hud_font.json (each texture with a .mcmeta: smooth filtering), and the icons, named, into Models/HUD Icons/v2.0.0
 """
 import json
 import math
@@ -18,7 +17,18 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
 OUT = os.path.join(ROOT, "fabric", "src", "client", "resources", "assets", "minebloxroyale", "textures", "gui", "hud")
-RENDERS = os.path.join(ROOT, "Model Renders", "Locker Screenshots", "Locker Items v2.0.0", "HUD Icons")
+def _main_project(root):
+    """The main project folder, also when this runs in a git worktree (.v5.0.0 and so on), so every build lands in one
+    place (creator, 2026-11-18: "All test builds go into 1 folder, all release builds in a separate folder")."""
+    try:
+        import subprocess
+        common = subprocess.check_output(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"], cwd=root,
+                                         text=True, stderr=subprocess.DEVNULL).strip()
+        return os.path.dirname(os.path.normpath(common))
+    except Exception:
+        return root
+# The named icons go in the main project's Models folder (by item and version)
+RENDERS = os.path.join(_main_project(ROOT), "Models", "HUD Icons", "v2.0.0")
 FONT = "C:/Program Files/Blender Foundation/Blender 5.2/5.2/datafiles/fonts/Inter.woff2"
 ICON_PX = 128
 FONT_EMS = (32, 64)  # two atlases: small text and big numbers, each drawn near its own size so it stays crisp
