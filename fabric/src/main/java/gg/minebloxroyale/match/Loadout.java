@@ -33,13 +33,10 @@ import net.minecraft.world.item.component.Tool;
 /**
  * Fortnite's inventory (loadout sheet): slot 1 = unbreakable pickaxe, slots 2-6 = five item slots, 7-9 locked. The
  * rest of the inventory (creator): one fixed slot per ammo type, then one per material (Wood, Brick, Metal), each
- * holding at most 99 (materials 500, MaterialStacks), never a second stack; every other slot is locked. Enforced every
- * tick during a match.
+ * holding at most its sheet maxCarry (materials 500; ammo since 2.2.0: Light and Medium 500, Heavy 50, Shells and
+ * Rockets 99; MaterialStacks), never a second stack; every other slot is locked. Enforced every tick during a match.
  */
 public final class Loadout {
-	/** Most of one ammo type a slot holds (materials: their maxCarry, MaterialStacks). */
-	private static final int CAP = 99;
-
 	private Loadout() {
 	}
 
@@ -138,10 +135,8 @@ public final class Loadout {
 				case "pickaxe" -> pick;
 				case "item" -> !ammo && !pick;
 				case "locked" -> false;
-				// its own fixed slot, 99 at most (materials 500, as MaterialStacks makes them)
-				default -> s.is(slotItem(i)) && (MaterialStacks.is(s)
-					? MaterialStacks.tidy(s) && MaterialStacks.amount(s) <= MaterialStacks.max(s.getItem())
-					: s.getCount() <= CAP);
+				// its own fixed slot, up to its maxCarry, as MaterialStacks makes it (ammo too since 2.2.0)
+				default -> s.is(slotItem(i)) && MaterialStacks.tidy(s) && MaterialStacks.amount(s) <= MaterialStacks.max(s.getItem());
 			};
 			if (ok) continue;
 			inv.setItem(i, ItemStack.EMPTY);
@@ -194,14 +189,13 @@ public final class Loadout {
 
 	/**
 	 * Guns and heals need a free item slot (or a stack of the same thing with room); ammo and materials need room in
-	 * their slot (99, materials 500).
+	 * their slot (their maxCarry).
 	 */
 	public static boolean canPickUp(ServerPlayer p, ItemStack s) {
 		if (p.isCreative()) return true;
 		if (ModItems.isAmmo(s)) {
 			int slot = slotFor(s);
-			if (MaterialStacks.is(s)) return slot >= 0 && MaterialStacks.amount(p.getInventory().getItem(slot)) < MaterialStacks.max(s.getItem());
-			return slot >= 0 && p.getInventory().getItem(slot).getCount() < CAP;
+			return slot >= 0 && MaterialStacks.amount(p.getInventory().getItem(slot)) < MaterialStacks.max(s.getItem());
 		}
 		Inventory inv = p.getInventory();
 		for (LoadoutDef d : Sheets.LOADOUT) {
@@ -259,7 +253,7 @@ public final class Loadout {
 			return;
 		}
 		boolean ammo = ModItems.isAmmo(s);
-		if (MaterialStacks.is(s)) { // into its own slot, up to maxCarry (500); the rest is dropped
+		if (MaterialStacks.is(s)) { // ammo or materials: into its own slot, up to maxCarry; the rest is dropped
 			int slot = slotFor(s);
 			ItemStack there = slot < 0 ? ItemStack.EMPTY : inv.getItem(slot);
 			if (slot >= 0 && (there.isEmpty() || there.is(s.getItem()))) {
@@ -267,20 +261,6 @@ public final class Loadout {
 				int move = Math.max(0, Math.min(on, MaterialStacks.max(s.getItem()) - have));
 				if (move > 0) inv.setItem(slot, MaterialStacks.of(s.getItem(), have + move));
 				MaterialStacks.set(s, on - move);
-			}
-		} else if (ammo) { // into its own slot, up to 99; the rest is dropped
-			int slot = slotFor(s);
-			if (slot >= 0) {
-				ItemStack there = inv.getItem(slot);
-				if (there.isEmpty()) {
-					int move = Math.min(CAP, s.getCount());
-					inv.setItem(slot, s.copyWithCount(move));
-					s.shrink(move);
-				} else if (there.is(s.getItem())) {
-					int move = Math.max(0, Math.min(s.getCount(), CAP - there.getCount()));
-					there.grow(move);
-					s.shrink(move);
-				}
 			}
 		}
 		int size = Math.min(36, inv.getContainerSize());

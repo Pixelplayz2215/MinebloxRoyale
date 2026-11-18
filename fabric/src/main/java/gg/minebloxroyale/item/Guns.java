@@ -101,7 +101,7 @@ public final class Guns {
 		int n = 0;
 		for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
 			ItemStack s = p.getInventory().getItem(i);
-			if (s.is(item)) n += s.getCount();
+			if (s.is(item)) n += MaterialStacks.amount(s); // (2.2.0: a slot can hold up to 500, one item standing for them)
 		}
 		return n;
 	}
@@ -112,8 +112,8 @@ public final class Guns {
 		for (int i = p.getInventory().getContainerSize() - 1; i >= 0 && got < want; i--) {
 			ItemStack s = p.getInventory().getItem(i);
 			if (!s.is(item)) continue;
-			int take = Math.min(want - got, s.getCount());
-			s.shrink(take);
+			int have = MaterialStacks.amount(s), take = Math.min(want - got, have);
+			MaterialStacks.set(s, have - take); // (2.2.0: keeps a stack over 99 as MaterialStacks makes it)
 			got += take;
 		}
 		return got;

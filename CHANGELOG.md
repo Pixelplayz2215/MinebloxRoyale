@@ -1,5 +1,13 @@
 # Changelog
 
+## v2.2.0 (unreleased)
+
+### Med Kits and ammo (2.2.0-test1)
+Requested by Ultraslayerz.
+- **Med Kits always heal you to full health**, as in Fortnite, whatever health you're on. They used to heal 50.
+- **Carry up to 500 Light and Medium ammo** (SMG, Assault Rifle and Pistol), up from 99. It works like materials: past 99 the ammo slot holds them all as one stack, and anything over 500 stays on the ground.
+- **Sniper ammo (Heavy) carries up to 50.** Shells and Rockets still stop at 99.
+
 ## v2.1.0.1 (2026-11-17)
 
 Two fixes for 2.1.0. Reported by Ultraslayerz.
