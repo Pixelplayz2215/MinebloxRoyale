@@ -8,6 +8,9 @@ Requested by Ultraslayerz.
 - **Carry up to 500 Light and Medium ammo** (SMG, Assault Rifle and Pistol), up from 99. It works like materials: past 99 the ammo slot holds them all as one stack, and anything over 500 stays on the ground.
 - **Sniper ammo (Heavy) carries up to 50.** Shells and Rockets still stop at 99.
 
+### Behind the scenes
+- **The game log says what closed the game:** the window being closed (its X, Alt+F4, the taskbar or Windows), the Quit Game button, or Minecraft's out-of-memory screen, with the screen that was open and how long the game had been running. Melty had flagged games on 2.1.0.1 that "closed right after starting" with no crash, and the log only said "Stopping!".
+
 ## v2.1.0.1 (2026-11-17)
 
 Two fixes for 2.1.0. Reported by Ultraslayerz.

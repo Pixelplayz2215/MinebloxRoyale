@@ -25,7 +25,8 @@
     "GuiGraphicsAccessor",
     "EntityRendererMixin",
     "ItemCountMixin",
-    "MinecraftLevelSourceAccessor"
+    "MinecraftLevelSourceAccessor",
+    "MinecraftStopMixin"
   ],
   "injectors": {
     "defaultRequire": 1
