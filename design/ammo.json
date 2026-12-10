@@ -1,19 +1,20 @@
 {
   "sheet": "ammo",
   "class": "AmmoDef",
-  "about": "Fortnite's ammo types. Ammo lives in the inventory (not the hotbar). Reloading takes from it; a gun with an empty magazine and no ammo cannot shoot. pickup: how much one ammo box / chest drop gives. v2.0.0: rockets (the rocket launcher's) have their own fixed slot next to the other ammo, never a hotbar slot.",
+  "about": "Fortnite's ammo types. Ammo lives in the inventory (not the hotbar). Reloading takes from it; a gun with an empty magazine and no ammo cannot shoot. pickup: how much one ammo box / chest drop gives. v2.0.0: rockets (the rocket launcher's) have their own fixed slot next to the other ammo, never a hotbar slot. maxCarry: the most of each a player carries in its one slot (2.2.0, requested by Ultraslayerz: \"make the max ammo cap for smg and ar to 500 and for pistols\", \"sniper ammo can be capped at 50\"): Light (SMG, Pistol) and Medium (Assault Rifle) 500, Heavy (Bolt-Action Sniper) 50, Shells and Rockets 99 as before. Over 99 one item stands for them all, like materials (MaterialStacks); what doesn't fit stays on the ground.",
   "columns": {
     "id": "string",
     "name": "string",
     "pickup": "int",
     "botDrop": "int",
+    "maxCarry": "int",
     "color": "color"
   },
   "rows": [
-    { "id": "light", "name": "Light Bullets", "pickup": 18, "botDrop": 30, "color": "#8FB5D9" },
-    { "id": "medium", "name": "Medium Bullets", "pickup": 10, "botDrop": 30, "color": "#5E8F4E" },
-    { "id": "heavy", "name": "Heavy Bullets", "pickup": 6, "botDrop": 6, "color": "#4C4A8A" },
-    { "id": "shells", "name": "Shells", "pickup": 4, "botDrop": 10, "color": "#C9A23C" },
-    { "id": "rockets", "name": "Rockets", "pickup": 3, "botDrop": 4, "color": "#7D8A6A" }
+    { "id": "light", "name": "Light Bullets", "pickup": 18, "botDrop": 30, "maxCarry": 500, "color": "#8FB5D9" },
+    { "id": "medium", "name": "Medium Bullets", "pickup": 10, "botDrop": 30, "maxCarry": 500, "color": "#5E8F4E" },
+    { "id": "heavy", "name": "Heavy Bullets", "pickup": 6, "botDrop": 6, "maxCarry": 50, "color": "#4C4A8A" },
+    { "id": "shells", "name": "Shells", "pickup": 4, "botDrop": 10, "maxCarry": 99, "color": "#C9A23C" },
+    { "id": "rockets", "name": "Rockets", "pickup": 3, "botDrop": 4, "maxCarry": 99, "color": "#7D8A6A" }
   ]
 }

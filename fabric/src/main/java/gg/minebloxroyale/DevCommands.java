@@ -120,7 +120,8 @@ public final class DevCommands {
 			String rarity = extra.isEmpty() ? "common" : extra.toLowerCase(Locale.ROOT);
 			if (!Sheets.RARITIES_BY_ID.containsKey(rarity)) return fail(c, "No rarity \"" + extra + "\".");
 			stacks.add(Guns.make(name, rarity));
-			stacks.add(ModItems.ammo(Sheets.WEAPONS_BY_ID.get(name).ammo(), 60));
+			String ammo = Sheets.WEAPONS_BY_ID.get(name).ammo(); // 60, or the most it carries (Heavy: 50, 2.2.0)
+			stacks.add(ModItems.ammo(ammo, Math.min(60, gg.minebloxroyale.item.MaterialStacks.max(ModItems.AMMO.get(ammo)))));
 		} else if (ModItems.CONSUMABLES.containsKey(name)) {
 			stacks.add(new ItemStack(ModItems.CONSUMABLES.get(name), count > 0 ? count : 1));
 		} else if (name.startsWith("ammo_") && ModItems.AMMO.containsKey(name.substring(5))) {

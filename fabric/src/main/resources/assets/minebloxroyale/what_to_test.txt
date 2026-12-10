@@ -1,3 +1,8 @@
+Test 2.2-1 - Med Kit at any health (e.g. 20 HP or 80 HP): it always heals you to full 100
+Test 2.2-1 - Light and Medium ammo (SMG, Assault Rifle, Pistol): pick up past 99, the count goes up to 500 and stops; what's over stays on the ground
+Test 2.2-1 - Heavy ammo (Sniper): stops at 50, the rest stays on the ground; Shells and Rockets still stop at 99
+Test 2.2-1 - Reload with 300+ Light or Medium ammo: the count drops by the right amount, and down past 99 it still counts right
+Test 2.2-1 - Get knocked or eliminated with 300+ ammo: what drops can be picked up again for the same amount
 Test 2.1-6 - Room codes: /rc on Dev and on Client 2 shows two different codes; Client 2 types /rc <Dev's code> and joins Dev; /leave goes back
 Test 2.1-5 - Win a match: you stay where you won (fireworks) until you press H or Back to hub; then the hub with nothing in your hands
 Test 2.1-5 - The storm warning as each circle starts to shrink: a deep hit, a two-tone alarm and a rising siren; no whirling while it closes in

@@ -1,4 +1,4 @@
-"""Packages for Mineblox Royale (test builds in Test Builds\, releases in Releases\): one folder per launcher (creator: "make an import file for
+"""Packages for Mineblox Royale (test builds in Test Builds/v<x.y.z>/, releases in Releases/, both in the main project): one folder per launcher (creator: "make an import file for
 different launchers"), each with the file that launcher imports and a HOW TO INSTALL for it, plus PICK YOUR LAUNCHER.txt:
 
   Minecraft Launcher (standalone mod)  mods + minebloxroyale folder, for Mojang's launcher (or any launcher by hand)
@@ -21,7 +21,19 @@ ROOT = os.path.abspath(os.path.join(SP, "..", "..", ".."))  # the project (this 
 TOOLS = os.environ.get("MINEBLOXROYALE_TOOLS") or os.path.join(ROOT, ".tools")
 VER = [l.split("=", 1)[1].strip() for l in open(os.path.join(ROOT, "fabric", "gradle.properties")) if l.startswith("version=")][0]
 NAME = f"MinebloxRoyale-{VER}"
-OUT = os.path.join(ROOT, "Test Builds" if "-test" in VER else "Releases", VER)
+def _main_project(root):
+    """The main project folder, also when this runs in a git worktree (.v5.0.0 and so on), so every build lands in one
+    place (creator, 2026-11-18: "All test builds go into 1 folder, all release builds in a separate folder")."""
+    try:
+        import subprocess
+        common = subprocess.check_output(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"], cwd=root,
+                                         text=True, stderr=subprocess.DEVNULL).strip()
+        return os.path.dirname(os.path.normpath(common))
+    except Exception:
+        return root
+BUILDS = _main_project(ROOT)
+OUT = (os.path.join(BUILDS, "Test Builds", "v" + VER.split("-test")[0], VER) if "-test" in VER
+       else os.path.join(BUILDS, "Releases", VER))
 HOME = os.environ["USERPROFILE"]
 JAR = os.path.join(ROOT, "fabric", "build", "libs", f"minebloxroyale-{VER}.jar")
 FAPI = glob.glob(os.path.join(HOME, ".gradle", "caches", "modules-2", "files-2.1", "net.fabricmc.fabric-api", "fabric-api", "0.161.0+26.3", "*", "fabric-api-0.161.0+26.3.jar"))[0]

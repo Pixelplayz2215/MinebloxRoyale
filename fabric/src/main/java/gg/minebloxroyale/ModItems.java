@@ -101,7 +101,8 @@ public final class ModItems {
 		return AMMO.containsValue(stack.getItem()) || MATERIALS.containsValue(stack.getItem());
 	}
 
+	/** A stack of ammo (2.2.0: over 99 it's one item standing for them all, as MaterialStacks makes it). */
 	public static ItemStack ammo(String ammoId, int count) {
-		return new ItemStack(AMMO.get(ammoId), count);
+		return gg.minebloxroyale.item.MaterialStacks.of(AMMO.get(ammoId), count);
 	}
 }

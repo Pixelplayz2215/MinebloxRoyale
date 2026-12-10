@@ -237,7 +237,7 @@ public final class HubFun {
 						inv.setSelectedSlot(0);
 						p.sendSystemMessage(Component.literal("Practice rifle! Hit the targets on the back wall.").withStyle(ChatFormatting.GREEN), true);
 					}
-					if (inv.getItem(0).getItem() instanceof WeaponItem w && (inv.getItem(9).getCount() < 60 || !inv.getItem(9).is(ModItems.AMMO.get(w.def.ammo()))))
+					if (inv.getItem(0).getItem() instanceof WeaponItem w && (gg.minebloxroyale.item.MaterialStacks.amount(inv.getItem(9)) < 60 || !inv.getItem(9).is(ModItems.AMMO.get(w.def.ammo()))))
 						inv.setItem(9, ModItems.ammo(w.def.ammo(), 99)); // endless ammo on the range
 				}
 			}

@@ -32,7 +32,7 @@ public abstract class ItemEntityMixin {
 			ci.cancel();
 			return;
 		}
-		// Materials: into their slot up to 500, the rest left on the ground (2.0.0, MaterialStacks).
+		// Materials and ammo: into their slot up to their maxCarry, the rest left on the ground (2.0.0, MaterialStacks; ammo since 2.2.0).
 		if (MaterialStacks.is(self.getItem())) {
 			Loadout.pickUpMaterial(sp, self);
 			ci.cancel();
